@@ -57,6 +57,8 @@ input{font:inherit;font-size:24px;padding:12px 16px;border-radius:18px;border:4p
 .row{display:flex;gap:10px;align-items:center}
 .conf{position:fixed;top:-20px;font-size:28px;pointer-events:none;animation:fall 2.4s linear forwards;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.grades{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-top:6px}.gb{flex:0 0 auto;background:var(--card);border-radius:18px;padding:10px 16px;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.14)}.gb.on{background:var(--deel);color:#fff}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mc{aspect-ratio:1;border-radius:18px;font-size:34px;background:var(--deel);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18);padding:2px}.mc.up{background:var(--sky2);color:var(--ink);font-size:15px}.mc.up.e{font-size:40px}.mc.done{background:var(--grass);color:#fff}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 @media (max-width:420px){.pic{font-size:90px}.q{font-size:22px}.words{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -126,26 +128,137 @@ const L=[
  {p:"🐱",q:"The cat has ___ home.",o:["go","went","gone","going"],a:"gone"},
  {p:"👫",q:"We ___ done our homework.",f:1,a:"have",h:"have / has"},
  {p:"👦",q:"He has ___ his lunch. (eat)",f:1,a:"eaten",h:"eat → e _ _ _ _"},
- {p:"🐴",q:"I have ___ a big horse. (see)",o:["saw","see","seen","seeing"],a:"seen"}]}
+ {p:"🐴",q:"I have ___ a big horse. (see)",o:["saw","see","seen","seeing"],a:"seen"}]},
+{id:'colors',c:'#FF9F1C',e:'🌈',t:'Colours & Numbers',mn:'Өнгө ба тоо',intro:()=>`<p class='rule'>Дарж сонсоорой! 👂</p>${WG([['🔴','red'],['🔵','blue'],['🟢','green'],['🟡','yellow'],['1️⃣','one'],['2️⃣','two'],['3️⃣','three'],['5️⃣','five']])}`,qs:[
+{p:'🔴',q:'What colour is this?',o:['red','blue','green','yellow'],a:'red'},
+{p:'🟢',q:'What colour is this?',o:['yellow','green','red','blue'],a:'green'},
+{p:'🔵',q:'Type the colour:',f:1,a:'blue',h:'b _ _ _ (цэнхэр)'},
+{p:'🍎🍎🍎',q:'How many apples?',o:['two','three','five','one'],a:'three'},
+{p:'🐟🐟',q:'How many fish?',o:['one','two','four','six'],a:'two'},
+{p:'🍌',q:'A banana is ___ .',o:['yellow','blue','red','green'],a:'yellow'},
+{p:'5️⃣',q:'Type the number:',f:1,a:'five',h:'f _ _ _ (тав)'}]},
+{id:'family',c:'#E056A0',e:'👨‍👩‍👧',t:'Family & Food',mn:'Гэр бүл, хоол',intro:()=>`<p class='rule'>This is my <b>mother</b>. 👩 He is my <b>father</b>.</p>${WG([['👩','mother'],['👨','father'],['👧','sister'],['👦','brother'],['🥛','milk'],['🍞','bread'],['🍚','rice'],['💧','water']])}`,qs:[
+{p:'👩',q:'This is my ___ .',o:['mother','father','brother','sister'],a:'mother'},
+{p:'👨',q:'He is my ___ .',o:['sister','mother','father','milk'],a:'father'},
+{p:'🥛',q:'I drink ___ .',o:['milk','bread','rice','bus'],a:'milk'},
+{p:'🍞',q:'Type the word:',f:1,a:'bread',h:'b _ _ _ _ (талх)'},
+{p:'👧',q:'My sister ___ nine years old.',o:['am','is','are','be'],a:'is'},
+{p:'👦',q:'Type the word:',f:1,a:'brother',h:'b _ _ _ _ _ _ (ах, дүү)'},
+{p:'🍚',q:'I ___ rice for lunch.',o:['eat','eats','eating','ate'],a:'eat'}]},
+{id:'can',c:'#00A6A6',e:'🏃',t:'I can / I can’t',mn:'Чадна / чадахгүй',intro:()=>`<p class='rule'><b>can</b> = чадна · <b>can’t</b> = чадахгүй</p><p class='rule'>can-ы ард үйл үг <b>хэвээрээ</b> байна (s, ed нэмэхгүй):<br>🐟 A fish can <b>swim</b>.<br>🐘 An elephant can’t <b>fly</b>.</p>`,qs:[
+{p:'🐦',q:'A bird ___ fly.',o:['can','can’t','are','is'],a:'can'},
+{p:'🐘',q:'An elephant ___ fly.',o:['can','can’t','do','has'],a:'can’t'},
+{p:'🐟',q:'A fish can ___ .',o:['swim','swims','swimming','swam'],a:'swim'},
+{p:'👧',q:'She can ___ a horse. (ride)',f:1,a:'ride',h:'can + үйл үг хэвээр'},
+{p:'🐴',q:'Horses can ___ fast.',o:['runs','run','running','ran'],a:'run'},
+{p:'👶',q:'A baby ___ drive a car.',o:['can','can’t','is','are'],a:'can’t'},
+{p:'🏊',q:'I can ___ . (swim)',f:1,a:'swim',h:'s _ _ _'}]},
+{id:'past',c:'#6C5CE7',e:'⏪',t:'Yesterday',mn:'Past Simple: өчигдөр',intro:()=>`<p class='rule'>Өнгөрсөн үйлдэл: үйл үг + <b>ed</b><br>play → play<b>ed</b> · walk → walk<b>ed</b></p><p class='rule'>Зарим нь өөрөөр бичигдэнэ:<br>go → <b>went</b> · eat → <b>ate</b> · see → <b>saw</b> · have → <b>had</b></p><p class='rule'>⚽ Yesterday I <b>played</b> football.</p>`,qs:[
+{p:'⚽',q:'Yesterday I ___ football.',o:['play','plays','played','playing'],a:'played'},
+{p:'🐕',q:'The dog ___ in the park. (walk)',f:1,a:'walked',h:'walk + ed'},
+{p:'🏫',q:'We ___ to school yesterday.',o:['go','goes','went','gone'],a:'went'},
+{p:'🍕',q:'She ___ pizza last night.',o:['eat','ate','eaten','eats'],a:'ate'},
+{p:'👀',q:'I ___ a big bird. (see)',f:1,a:'saw',h:'see → s _ _'},
+{p:'📺',q:'They ___ TV last week. (watch)',f:1,a:'watched',h:'watch + ed'},
+{p:'🎂',q:'He ___ a party yesterday.',o:['has','haved','had','having'],a:'had'}]},
+{id:'plural',c:'#2D9CDB',e:'🐑',t:'One / Many',mn:'a, an ба олон тоо',intro:()=>`<p class='rule'><b>a</b> + гийгүүлэгч: a dog<br><b>an</b> + эгшиг (a e i o u): an apple</p><p class='rule'>Олон тоо: dog → dog<b>s</b> · bus → bus<b>es</b><br>child → <b>children</b> · man → <b>men</b> · sheep → <b>sheep</b> 🐑</p>`,qs:[
+{p:'🍎',q:'This is ___ apple.',o:['a','an','the','two'],a:'an'},
+{p:'🐶',q:'This is ___ dog.',o:['an','a','two','many'],a:'a'},
+{p:'🐱🐱🐱',q:'Three ___ .',o:['cat','cats','cates','caties'],a:'cats'},
+{p:'🚌🚌',q:'Two ___ .',o:['buss','buses','bus','busis'],a:'buses'},
+{p:'🧒🧒',q:'Two ___ . (child)',f:1,a:'children',h:'child → ch _ _ _ _ _ _'},
+{p:'🐑🐑🐑',q:'Three ___ . (sheep)',o:['sheeps','sheep','sheepes','sheepen'],a:'sheep'},
+{p:'🐘',q:'It is ___ elephant.',f:1,a:'an',h:'a / an'}]},
+{id:'compare',c:'#D63031',e:'📏',t:'Bigger & Biggest',mn:'Харьцуулах: -er, -est, more',intro:()=>`<p class='rule'>Хоёрыг харьцуулах: <b>-er</b> + than<br>tall → tall<b>er</b> than</p><p class='rule'>Хамгийн их: the <b>-est</b> · big → the big<b>gest</b> 🐘</p><p class='rule'>Урт үгэнд <b>more</b>: more beautiful<br>Онцгой: good → <b>better</b> · bad → <b>worse</b></p>`,qs:[
+{p:'🐘🐭',q:'An elephant is ___ than a mouse.',o:['big','bigger','biggest','more big'],a:'bigger'},
+{p:'🐢🐇',q:'A rabbit is ___ than a turtle. (fast)',f:1,a:'faster',h:'fast + er'},
+{p:'🦒',q:'A giraffe is the ___ animal. (tall)',o:['taller','tallest','more tall','tall'],a:'tallest'},
+{p:'🌸',q:'A flower is ___ than a rock.',o:['beautifuler','more beautiful','beautifulest','most beautifuler'],a:'more beautiful'},
+{p:'⭐',q:'This book is ___ than that. (good)',f:1,a:'better',h:'good → b _ _ _ _ _'},
+{p:'🌞',q:'Summer is ___ than winter. (hot)',f:1,a:'hotter',h:'hot → ho _ _ _ _'},
+{p:'🚀',q:'A rocket is the ___ . (fast)',f:1,a:'fastest',h:'fast + est'}]},
+{id:'will',c:'#16A085',e:'🔮',t:'Tomorrow',mn:'Ирээдүй: will',intro:()=>`<p class='rule'>Ирээдүйн үйлдэл: <b>will</b> + үйл үг</p><p class='rule'>👵 Tomorrow I <b>will visit</b> my grandma.<br>Үгүйсгэл: will not = <b>won’t</b></p>`,qs:[
+{p:'👵',q:'Tomorrow I ___ visit my grandma.',o:['will','did','am','has'],a:'will'},
+{p:'🌧️',q:'It ___ rain tomorrow.',o:['will','wills','is','do'],a:'will'},
+{p:'🏖️',q:'We will ___ to the lake.',o:['go','went','gone','goes'],a:'go'},
+{p:'🎂',q:'She will ___ a cake. (make)',f:1,a:'make',h:'will + үйл үг хэвээр'},
+{p:'😴',q:'He ___ come. He is sick.',o:['will','won’t','has','did'],a:'won’t'},
+{p:'🎒',q:'Next week I ___ be ten.',f:1,a:'will',h:'will / won’t'},
+{p:'📚',q:'I have ___ my homework.',o:['do','did','done','doing'],a:'done'}]},
+{id:'prog',c:'#F39C12',e:'🎬',t:'Right Now',mn:'Present Continuous: яг одоо',intro:()=>`<p class='rule'>Яг одоо болж байгаа үйлдэл: <b>am / is / are</b> + үйл үг<b>ing</b></p><p class='rule'>🏃 He <b>is running</b>. I <b>am reading</b>. They <b>are playing</b>.<br>Үгүйсгэл: He <b>isn’t</b> running.</p>`,qs:[
+{p:'🏃',q:'Look! The boy ___ now.',o:['runs','is running','ran','run'],a:'is running'},
+{p:'📖',q:'I ___ a book at the moment.',o:['am reading','reads','read','have read'],a:'am reading'},
+{p:'🐕',q:'The dogs ___ in the garden. (play)',f:1,a:'are playing',h:'are + play + ing'},
+{p:'🌧️',q:'It ___ now. (rain)',f:1,a:'is raining',h:'is + rain + ing'},
+{p:'🍳',q:'What ___ you doing?',o:['is','are','am','do'],a:'are'},
+{p:'😴',q:'She ___ TV now. She is asleep.',o:['isn’t watching','doesn’t watch','didn’t watch','won’t watch'],a:'isn’t watching'}]},
+{id:'cond1',c:'#27AE60',e:'🌦️',t:'If… will',mn:'First Conditional: боломжит нөхцөл',intro:()=>`<p class='rule'><b>If</b> + present simple, <b>will</b> + үйл үг</p><p class='rule'>🌧️ If it <b>rains</b>, we <b>will stay</b> home.<br>If-ийн ард <b>will</b> хэрэглэхгүй!</p>`,qs:[
+{p:'🌧️',q:'If it rains, we ___ at home.',o:['stay','will stay','stayed','would stay'],a:'will stay'},
+{p:'📚',q:'If you study, you ___ the test.',o:['pass','passed','will pass','would pass'],a:'will pass'},
+{p:'☀️',q:'If it ___ sunny, we will go to the lake.',o:['is','will be','was','would be'],a:'is'},
+{p:'🍬',q:'If you eat too much, you ___ sick. (get)',f:1,a:'will get',h:'will + get'},
+{p:'🏃',q:'If I ___ early, I will catch the bus. (leave)',f:1,a:'leave',h:'if + present simple'},
+{p:'🚌',q:'She will be late if she ___ the bus.',o:['misses','will miss','missed','would miss'],a:'misses'}]},
+{id:'passive',c:'#2980B9',e:'🏗️',t:'Passive Voice',mn:'Үйлдэгдэх хэв',intro:()=>`<p class='rule'>Хийсэн хүнээс илүү үйлдэл чухал үед: <b>be</b> + <b>3-р хэлбэр</b></p><p class='rule'>🏠 The house <b>was built</b> in 1990.<br>🌍 English <b>is spoken</b> everywhere.<br>Одоо: is/are · Өнгөрсөн: was/were · Perfect: has/have <b>been</b></p>`,qs:[
+{p:'🏠',q:'This house ___ in 1990.',o:['built','was built','is built','were built'],a:'was built'},
+{p:'🌍',q:'English ___ all over the world.',o:['speaks','is spoken','spoke','is speaking'],a:'is spoken'},
+{p:'📧',q:'The letters ___ yesterday. (send)',f:1,a:'were sent',h:'were + sent'},
+{p:'🎨',q:'The picture ___ by a child.',o:['painted','was painted','paints','is painting'],a:'was painted'},
+{p:'🍞',q:'Bread ___ in a bakery. (make)',f:1,a:'is made',h:'is + made'},
+{p:'📚',q:'The book ___ by millions of people.',o:['has read','has been read','have read','is reading'],a:'has been read'}]},
+{id:'modal',c:'#C0392B',e:'🚦',t:'Must & Should',mn:'Modal verbs: must, should, have to',intro:()=>`<p class='rule'><b>must</b> = заавал · <b>mustn’t</b> = хориотой<br><b>should</b> = зөвлөгөө · <b>have to</b> = шаардлагатай<br><b>don’t have to</b> = заавал биш · <b>might</b> = магадгүй</p><p class='rule'>🚦 You <b>must</b> stop. 🤒 You <b>should</b> rest.</p>`,qs:[
+{p:'🚦',q:'You ___ stop at a red light.',o:['must','can','might','would'],a:'must'},
+{p:'🤒',q:'You are ill. You ___ see a doctor.',o:['should','mustn’t','can’t','will'],a:'should'},
+{p:'🚭',q:'You ___ smoke here. It is forbidden.',o:['must','mustn’t','don’t have to','should'],a:'mustn’t'},
+{p:'🎒',q:'Tomorrow is Sunday. I ___ go to school.',o:['mustn’t','don’t have to','must','have to'],a:'don’t have to'},
+{p:'📝',q:'The test is tomorrow, so we ___ study. (have to)',f:1,a:'have to',h:'have + to'},
+{p:'☂️',q:'It ___ rain later. Take an umbrella.',o:['might','must','should to','has to'],a:'might'}]},
+{id:'cond2',c:'#8E44AD',e:'💭',t:'If I were…',mn:'Second Conditional ба wish',intro:()=>`<p class='rule'>Бодит бус нөхцөл: <b>If</b> + past simple, <b>would</b> + үйл үг</p><p class='rule'>💰 If I <b>had</b> money, I <b>would</b> travel.<br>If I <b>were</b> you… (бүх хүнд were)<br>I <b>wish</b> I <b>had</b> a horse.</p>`,qs:[
+{p:'💰',q:'If I ___ a million dollars, I would travel the world.',o:['have','had','will have','would have'],a:'had'},
+{p:'🐦',q:'If I were a bird, I ___ fly.',o:['will','would','can','am'],a:'would'},
+{p:'🏫',q:'If she ___ harder, she would pass.',o:['studies','will study','studied','studying'],a:'studied'},
+{p:'🌟',q:'I wish I ___ a horse. (have)',f:1,a:'had',h:'wish + past simple'},
+{p:'🤝',q:'If I ___ you, I would say sorry. (be)',f:1,a:'were',h:'w _ _ _'},
+{p:'🌍',q:'What would you do if you ___ the president?',o:['are','were','will be','would be'],a:'were'}]},
+{id:'reported',c:'#16A085',e:'💬',t:'He said that…',mn:'Reported Speech: дамжуулсан яриа',intro:()=>`<p class='rule'>Бусдын үгийг дамжуулахад цаг нэг алхам ухарна:<br>am/is → <b>was</b> · will → <b>would</b> · can → <b>could</b><br>have → <b>had</b> · live → <b>lived</b></p><p class='rule'>💬 “I am tired,” he said. → He said he <b>was</b> tired.</p>`,qs:[
+{p:'💬',q:'“I am hungry,” she said. → She said she ___ hungry.',o:['is','was','will be','has been'],a:'was'},
+{p:'💬',q:'“I will help you,” he said. → He said he ___ help me.',o:['will','would','can','did'],a:'would'},
+{p:'💬',q:'“We can swim,” they said. → They said they ___ swim.',o:['can','could','will','would can'],a:'could'},
+{p:'📞',q:'“I live in Erdenet,” Bat said. → Bat said he ___ in Erdenet. (live)',f:1,a:'lived',h:'live → l _ _ _ _'},
+{p:'💬',q:'“I have finished,” she said. → She said she ___ finished.',o:['has','had','have','was'],a:'had'},
+{p:'❓',q:'“Where do you live?” he asked. → He asked where I ___ .',o:['live','lived','do live','am living'],a:'lived'}]},
+{id:'cond3',c:'#D35400',e:'⏳',t:'If I had…',mn:'Third Conditional, Past Perfect',intro:()=>`<p class='rule'>Өнгөрсөн дээр харамсах: <b>If</b> + <b>had</b> + 3-р хэлбэр, <b>would have</b> + 3-р хэлбэр</p><p class='rule'>📚 If I <b>had studied</b>, I <b>would have passed</b>.<br>Past Perfect: <b>had</b> + 3-р хэлбэр (өөр өнгөрсөн үйлдлээс өмнө)<br>Future Perfect: <b>will have</b> + 3-р хэлбэр</p>`,qs:[
+{p:'📚',q:'If I had studied, I ___ the exam.',o:['would pass','would have passed','will pass','passed'],a:'would have passed'},
+{p:'🚌',q:'If he ___ the bus, he wouldn’t have been late.',o:['caught','had caught','catches','would catch'],a:'had caught'},
+{p:'🌧️',q:'We ___ wet if we hadn’t taken umbrellas.',o:['would have been','would be','will be','had been'],a:'would have been'},
+{p:'⏰',q:'When I arrived, the film ___ already started.',o:['has','had','was','have'],a:'had'},
+{p:'🎓',q:'If she had worked harder, she ___ passed. (would)',f:1,a:'would have',h:'would + have'},
+{p:'🏆',q:'By 2030 I ___ finished university.',o:['will have','would have','had','have'],a:'will have'}]}
 ];
+const WG=a=>`<div class='words'>${a.map(x=>`<button class='w' onclick='sw(${JSON.stringify(x[1])})'><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`;
+const sw=w=>{say(w);sfx.click()};
 
 // ---------- State ----------
 let S={stars:{}},cur=null,qi=0,score=0,locked=false;
 try{S=JSON.parse(localStorage.getItem("steppe")||"")||S}catch(e){}
 function save(){try{localStorage.setItem("steppe",JSON.stringify(S))}catch(e){}}
 const $=s=>document.getElementById(s);
+let G=S.g||1;
+const GR={words:1,colors:1,be:2,family:2,simple:3,can:3,past:4,plural:4,perfect:5,compare:5,will:5,prog:6,cond1:7,passive:8,modal:9,cond2:10,reported:11,cond3:12};
+L.sort((a,b)=>GR[a.id]-GR[b.id]);
+function gradeBar(){return `<div class='grades'>${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button class='gb${n===G?' on':''}' onclick='G=${n};S.g=${n};save();sfx.click();home()'>${n}-р анги</button>`).join('')}</div><p style='margin:0 0 8px;opacity:.75'>${G<=5?'🎒 Бага анги':G<=9?'📘 Дунд анги':'🎓 Ахлах анги'}</p>`}
 const total=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
 function head(back){return `<div class="top">${back?`<button class="chip" onclick="home()">⬅️ Буцах</button>`:`<div class="logo">🐎 English Steppe<small>Англи хэл сурцгаая!</small></div>`}<div class="row"><span class="chip">⭐ ${total()}</span><button class="chip" aria-label="Music" onclick="toggleMusic()">${music?"🎵":"⏸️"}</button><button class="chip" aria-label="Sound" onclick="muted=!muted;this.textContent=muted?'🔇':'🔊';sfx.click()">${muted?"🔇":"🔊"}</button></div></div>`}
 
 // ---------- Screens ----------
 function home(){cur=null;
- $("app").innerHTML=head(false)+`<div class="hero"><span class="horse" onclick="sfx.neigh()">🐎</span><div class="bubble">Сайн уу! Би Морь. Хичээлээ сонго! 👇<br><small>Hello! Pick a lesson.</small></div></div><div class="lessons">${L.map((l,i)=>`<button class="lcard" style="--c:${l.c}" onclick="start(${i})"><span class="big">${l.e}</span><h3>${l.t}</h3><p>${l.mn}</p><div class="stars">${[1,2,3].map(n=>(S.stars[l.id]||0)>=n?"⭐":"☆").join("")}</div></button>`).join("")}</div>`;}
+ $("app").innerHTML=head(false)+`<div class="hero"><span class="horse" onclick="sfx.neigh()">🐎</span><div class="bubble">Сайн уу! Би Морь. Хичээлээ сонго! 👇<br><small>Hello! Pick a lesson.</small></div></div>${gradeBar()}<div class='lessons'>${L.map((l,i)=>GR[l.id]!==G?'':`<button class="lcard" style="--c:${l.c}" onclick="start(${i})"><span class="big">${l.e}</span><h3>${l.t}</h3><p>${l.mn}</p><div class="stars">${[1,2,3].map(n=>(S.stars[l.id]||0)>=n?"⭐":"☆").join("")}</div></button>`).join('')}<button class='lcard' style='--c:#3B82F6' onclick='game()'><span class='big'>🃏</span><h3>Memory Match</h3><p>Зураг + үгийг хос болго</p></button></div>`;}
 function start(i){cur=L[i];qi=0;score=0;sfx.click();
  $("app").innerHTML=head(true)+`<div class="panel"><h2 style="margin:0 0 6px">${cur.e} ${cur.t}</h2>${cur.intro()}<div style="text-align:center;margin-top:14px"><button class="btn g" onclick="sfx.click();ask()">Эхэлцгээе! ▶</button></div></div>`;}
 function ask(){locked=false;const q=cur.qs[qi];
  const body=q.f?`<div class="fill"><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="..." onkeydown="if(event.key==='Enter')chk()"><button class="btn" onclick="chk()">OK ✔</button></div><p class="msg" style="opacity:.7;margin-bottom:0" id="msg">💡 ${q.h}</p>`
  :`<div class="opts">${q.o.map(o=>`<button class="opt" onclick="pick(this,'${o}')">${o}</button>`).join("")}</div><p class="msg" id="msg"></p>`;
- $("app").innerHTML=head(true)+`<div class="panel"><div class="row"><div class="bar"><i style="width:${qi/cur.qs.length*100}%"></i></div><span>${qi+1}/${cur.qs.length}</span></div><div class="pic" onclick="say('${q.f&&!/^[A-Z]/.test(q.q)?q.a:q.q.replace(/_+/g,'blank')}')">${q.p}</div><div class="q">${q.q}</div>${body}</div>`;
+ $("app").innerHTML=head(true)+`<div class="panel"><div class="row"><div class="bar"><i style="width:${qi/cur.qs.length*100}%"></i></div><span>${qi+1}/${cur.qs.length}</span></div><div class="pic" onclick="say('${q.q.startsWith('Type')?q.a:q.q.replace(/_+/g,'blank')}')">${q.p}</div><div class="q">${q.q}</div>${body}</div>`;
  if(q.f)$("in").focus();}
 function pick(b,v){if(locked)return;check(v,b)}
 function chk(){if(locked)return;const v=$("in").value.trim().toLowerCase();if(!v)return;check(v,$("in"))}
@@ -161,6 +274,12 @@ function done(){const n=cur.qs.length,st=score>=n?3:score>=n-2?2:score>=n/2?1:0;
  const i=L.indexOf(cur);
  $("app").innerHTML=head(true)+`<div class="panel" style="text-align:center"><div class="horse" style="font-size:96px">🐎</div><h2 style="font-size:30px;margin:4px 0">${st==3?"Маш сайн! Супер! 🏆":st?"Сайн байна! 👏":"Дахин оролдоё! 💪"}</h2><div style="font-size:48px">${[1,2,3].map(x=>st>=x?"⭐":"☆").join("")}</div><p style="font-size:22px">${score} / ${n} зөв</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" onclick="start(${i})">🔁 Дахин</button>${i<L.length-1?`<button class="btn g" onclick="start(${i+1})">Дараагийн хичээл ▶</button>`:""}<button class="btn" style="background:#3B82F6;box-shadow:0 5px 0 #1E54B0" onclick="home()">🏠 Нүүр</button></div></div>`;}
 function confetti(){const e=["⭐","🎉","🎈","✨","🐎","🌸"];for(let i=0;i<30;i++){const s=document.createElement("div");s.className="conf";s.textContent=e[i%e.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
+// ---------- Memory Match game ----------
+const P=[['🐶','dog'],['🐱','cat'],['🐘','elephant'],['🐴','horse'],['🐟','fish'],['🐦','bird'],['🍎','apple'],['🚌','bus'],['🍞','bread'],['🥛','milk'],['🏠','house'],['🌳','tree'],['📚','book'],['⚽','ball'],['🚗','car'],['🌞','sun']];
+let M=null;
+function game(){sfx.click();const ps=P.slice().sort(()=>Math.random()-.5).slice(0,6);M={c:ps.flatMap((p,i)=>[{k:i,t:p[0],e:1,w:p[1]},{k:i,t:p[1],w:p[1]}]).sort(()=>Math.random()-.5),o:[],m:0};drawG()}
+function drawG(msg){$('app').innerHTML=head(true)+`<div class='panel'><h2 style='margin:0 0 10px'>🃏 Memory Match <small>· ${M.m} ⟳</small></h2><div class='mem'>${M.c.map((c,i)=>`<button class='mc ${c.up||c.done?'up':''} ${c.e?'e':''} ${c.done?'done':''}' onclick='flip(${i})'>${c.up||c.done?c.t:'❓'}</button>`).join('')}</div><p class='msg'>${msg||'Зураг болон үгийг хос болго!'}</p></div>`}
+function flip(i){const c=M.c[i];if(c.up||c.done||M.o.length>1)return;c.up=1;M.o.push(i);sfx.click();say(c.w);drawG();if(M.o.length===2){M.m++;const[a,b]=M.o.map(x=>M.c[x]);setTimeout(()=>{if(a.k===b.k){a.done=b.done=1;sfx.ok()}else{a.up=b.up=0;sfx.no()}M.o=[];if(M.c.every(x=>x.done)){sfx.win();confetti();drawG('🏆 Маш сайн! '+M.m+' оролдлого')}else drawG()},900)}}
 home();
 </script>
 </body>
