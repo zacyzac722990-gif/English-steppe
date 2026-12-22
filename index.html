@@ -67,6 +67,8 @@ input{font:inherit;font-size:24px;padding:12px 16px;border-radius:18px;border:4p
 <div class="sun" aria-hidden="true">☀️</div>
 <div id="app"></div>
 <script>
+// >>> Paste your Google Apps Script web app URL between the quotes to record students <<<
+const LOG_URL='';
 // ---------- Sound (WebAudio, no files) ----------
 let AC=null,muted=false;
 function tone(f,t,d,type,v){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;const s=AC.currentTime+t;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.25,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
@@ -248,10 +250,10 @@ const GR={words:1,colors:1,be:2,family:2,simple:3,can:3,past:4,plural:4,perfect:
 L.sort((a,b)=>GR[a.id]-GR[b.id]);
 function gradeBar(){return `<div class='grades'>${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<button class='gb${n===G?' on':''}' onclick='G=${n};S.g=${n};save();sfx.click();home()'>${n}-р анги</button>`).join('')}</div><p style='margin:0 0 8px;opacity:.75'>${G<=5?'🎒 Бага анги':G<=9?'📘 Дунд анги':'🎓 Ахлах анги'}</p>`}
 const total=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
-function head(back){return `<div class="top">${back?`<button class="chip" onclick="home()">⬅️ Буцах</button>`:`<div class="logo">🐎 English Steppe<small>Англи хэл сурцгаая!</small></div>`}<div class="row"><span class="chip">⭐ ${total()}</span><button class="chip" aria-label="Music" onclick="toggleMusic()">${music?"🎵":"⏸️"}</button><button class="chip" aria-label="Sound" onclick="muted=!muted;this.textContent=muted?'🔇':'🔊';sfx.click()">${muted?"🔇":"🔊"}</button></div></div>`}
+function head(back){return `<div class="top">${back?`<button class="chip" onclick="home()">⬅️ Буцах</button>`:`<div class="logo">🐎 English Steppe<small>👤 ${S.n||''} · <u onclick='out()' style='cursor:pointer'>солих</u></small></div>`}<div class="row"><span class="chip">⭐ ${total()}</span><button class="chip" aria-label="Music" onclick="toggleMusic()">${music?"🎵":"⏸️"}</button><button class="chip" aria-label="Sound" onclick="muted=!muted;this.textContent=muted?'🔇':'🔊';sfx.click()">${muted?"🔇":"🔊"}</button></div></div>`}
 
 // ---------- Screens ----------
-function home(){cur=null;
+function home(){cur=null;if(!S.n)return who();
  $("app").innerHTML=head(false)+`<div class="hero"><span class="horse" onclick="sfx.neigh()">🐎</span><div class="bubble">Сайн уу! Би Морь. Хичээлээ сонго! 👇<br><small>Hello! Pick a lesson.</small></div></div>${gradeBar()}<div class='lessons'>${L.map((l,i)=>GR[l.id]!==G?'':`<button class="lcard" style="--c:${l.c}" onclick="start(${i})"><span class="big">${l.e}</span><h3>${l.t}</h3><p>${l.mn}</p><div class="stars">${[1,2,3].map(n=>(S.stars[l.id]||0)>=n?"⭐":"☆").join("")}</div></button>`).join('')}<button class='lcard' style='--c:#3B82F6' onclick='game()'><span class='big'>🃏</span><h3>Memory Match</h3><p>Зураг + үгийг хос болго</p></button></div>`;}
 function start(i){cur=L[i];qi=0;score=0;sfx.click();
  $("app").innerHTML=head(true)+`<div class="panel"><h2 style="margin:0 0 6px">${cur.e} ${cur.t}</h2>${cur.intro()}<div style="text-align:center;margin-top:14px"><button class="btn g" onclick="sfx.click();ask()">Эхэлцгээе! ▶</button></div></div>`;}
@@ -270,7 +272,7 @@ function check(v,el){const q=cur.qs[qi];const good=v===q.a;locked=true;
 function next(){sfx.click();qi++;qi<cur.qs.length?ask():done()}
 function done(){const n=cur.qs.length,st=score>=n?3:score>=n-2?2:score>=n/2?1:0;
  if(st>(S.stars[cur.id]||0)){S.stars[cur.id]=st;save()}
- if(st>0){sfx.win();confetti()}else sfx.no();
+ logEv('complete',{lesson:cur.id,score:score,total:n,stars:st});if(st>0){sfx.win();confetti()}else sfx.no();
  const i=L.indexOf(cur);
  $("app").innerHTML=head(true)+`<div class="panel" style="text-align:center"><div class="horse" style="font-size:96px">🐎</div><h2 style="font-size:30px;margin:4px 0">${st==3?"Маш сайн! Супер! 🏆":st?"Сайн байна! 👏":"Дахин оролдоё! 💪"}</h2><div style="font-size:48px">${[1,2,3].map(x=>st>=x?"⭐":"☆").join("")}</div><p style="font-size:22px">${score} / ${n} зөв</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" onclick="start(${i})">🔁 Дахин</button>${i<L.length-1?`<button class="btn g" onclick="start(${i+1})">Дараагийн хичээл ▶</button>`:""}<button class="btn" style="background:#3B82F6;box-shadow:0 5px 0 #1E54B0" onclick="home()">🏠 Нүүр</button></div></div>`;}
 function confetti(){const e=["⭐","🎉","🎈","✨","🐎","🌸"];for(let i=0;i<30;i++){const s=document.createElement("div");s.className="conf";s.textContent=e[i%e.length];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*.8+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3500)}}
@@ -280,6 +282,12 @@ let M=null;
 function game(){sfx.click();const ps=P.slice().sort(()=>Math.random()-.5).slice(0,6);M={c:ps.flatMap((p,i)=>[{k:i,t:p[0],e:1,w:p[1]},{k:i,t:p[1],w:p[1]}]).sort(()=>Math.random()-.5),o:[],m:0};drawG()}
 function drawG(msg){$('app').innerHTML=head(true)+`<div class='panel'><h2 style='margin:0 0 10px'>🃏 Memory Match <small>· ${M.m} ⟳</small></h2><div class='mem'>${M.c.map((c,i)=>`<button class='mc ${c.up||c.done?'up':''} ${c.e?'e':''} ${c.done?'done':''}' onclick='flip(${i})'>${c.up||c.done?c.t:'❓'}</button>`).join('')}</div><p class='msg'>${msg||'Зураг болон үгийг хос болго!'}</p></div>`}
 function flip(i){const c=M.c[i];if(c.up||c.done||M.o.length>1)return;c.up=1;M.o.push(i);sfx.click();say(c.w);drawG();if(M.o.length===2){M.m++;const[a,b]=M.o.map(x=>M.c[x]);setTimeout(()=>{if(a.k===b.k){a.done=b.done=1;sfx.ok()}else{a.up=b.up=0;sfx.no()}M.o=[];if(M.c.every(x=>x.done)){sfx.win();confetti();drawG('🏆 Маш сайн! '+M.m+' оролдлого')}else drawG()},900)}}
+// ---------- Student name + records ----------
+function logEv(ev,x){if(!LOG_URL||!S.n)return;try{fetch(LOG_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(Object.assign({ev:ev,name:S.n,cls:S.c||'',grade:G,time:new Date().toISOString()},x||{}))}).catch(()=>{})}catch(e){}}
+function who(){$('app').innerHTML=`<div class='hero'><span class='horse'>🐎</span><div class='bubble'>Сайн уу! Нэрээ бич 👇<br><small>What is your name?</small></div></div><div class='panel'><div class='fill' style='flex-direction:column;align-items:center'><input id='nm' placeholder='Нэр / Name' maxlength='30' autocomplete='off'><input id='cl' placeholder='Анги / Class (5A)' maxlength='10' autocomplete='off'><button class='btn g' onclick='hi()'>Эхэлцгээе! ▶</button></div></div>`}
+function hi(){const n=$('nm').value.trim();if(!n){sfx.no();return}S.n=n;S.c=$('cl').value.trim();save();sfx.ok();logEv('enter');home()}
+function out(){S.n='';S.c='';S.stars={};save();sfx.click();home()}
+logEv('visit');
 home();
 </script>
 </body>
