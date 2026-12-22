@@ -68,7 +68,7 @@ input{font:inherit;font-size:24px;padding:12px 16px;border-radius:18px;border:4p
 <div id="app"></div>
 <script>
 // >>> Paste your Google Apps Script web app URL between the quotes to record students <<<
-const LOG_URL='';
+const LOG_URL='https://script.google.com/macros/s/AKfycbyr2xbVnHcE2lzZLWas119PtGP9ezNNGGksQtDbShzZAA8mi5RPKLExVKf8LdclKQKLUg/exec';
 // ---------- Sound (WebAudio, no files) ----------
 let AC=null,muted=false;
 function tone(f,t,d,type,v){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.value=f;const s=AC.currentTime+t;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v||.25,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
